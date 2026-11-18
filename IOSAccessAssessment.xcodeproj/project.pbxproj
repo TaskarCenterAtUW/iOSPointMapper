@@ -37,6 +37,7 @@
 		A32943572EE81BF700C4C1BC /* OSWLineString.swift in Sources */ = {isa = PBXBuildFile; fileRef = A32943562EE81BF700C4C1BC /* OSWLineString.swift */; };
 		A32943592EE8204400C4C1BC /* OSWPolygon.swift in Sources */ = {isa = PBXBuildFile; fileRef = A32943582EE8204400C4C1BC /* OSWPolygon.swift */; };
 		A32BF73130AD3F24006CB724 /* ConnectedComponentsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A32BF73030AD3F24006CB724 /* ConnectedComponentsTests.swift */; };
+		A32BF73730AD4417006CB724 /* SurfaceDisruptionRegionClustererTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A32BF73630AD4417006CB724 /* SurfaceDisruptionRegionClustererTests.swift */; };
 		A32D66532F7C3F2F00DC4173 /* OSWMultiPolygon.swift in Sources */ = {isa = PBXBuildFile; fileRef = A32D66522F7C3F2F00DC4173 /* OSWMultiPolygon.swift */; };
 		A33EB5AB2F76080E008ABFB7 /* APIEndpoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = A33EB5AA2F76080B008ABFB7 /* APIEndpoint.swift */; };
 		A3420F1C2E8D82E700CD617E /* APIEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3420F1B2E8D82E400CD617E /* APIEnvironment.swift */; };
@@ -206,6 +207,7 @@
 		A32943562EE81BF700C4C1BC /* OSWLineString.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OSWLineString.swift; sourceTree = "<group>"; };
 		A32943582EE8204400C4C1BC /* OSWPolygon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OSWPolygon.swift; sourceTree = "<group>"; };
 		A32BF73030AD3F24006CB724 /* ConnectedComponentsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectedComponentsTests.swift; sourceTree = "<group>"; };
+		A32BF73630AD4417006CB724 /* SurfaceDisruptionRegionClustererTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SurfaceDisruptionRegionClustererTests.swift; sourceTree = "<group>"; };
 		A32D66522F7C3F2F00DC4173 /* OSWMultiPolygon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OSWMultiPolygon.swift; sourceTree = "<group>"; };
 		A33EB5AA2F76080B008ABFB7 /* APIEndpoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIEndpoint.swift; sourceTree = "<group>"; };
 		A3420F1B2E8D82E400CD617E /* APIEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIEnvironment.swift; sourceTree = "<group>"; };
@@ -366,6 +368,7 @@
 				A3B1B101309BCD3300106EE8 /* CaptureHelpContentTests.swift */,
 				A37030E230A2F2C500F2A569 /* UserStateViewModelMeasurementUnitTests.swift */,
 				A32BF73030AD3F24006CB724 /* ConnectedComponentsTests.swift */,
+				A32BF73630AD4417006CB724 /* SurfaceDisruptionRegionClustererTests.swift */,
 			);
 			path = IOSAccessAssessmentTests;
 			sourceTree = "<group>";
@@ -1091,6 +1094,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A32BF73730AD4417006CB724 /* SurfaceDisruptionRegionClustererTests.swift in Sources */,
 				A32BF73130AD3F24006CB724 /* ConnectedComponentsTests.swift in Sources */,
 				A37030E330A2F2C500F2A569 /* UserStateViewModelMeasurementUnitTests.swift in Sources */,
 				A3B1B102309BCD3300106EE8 /* CaptureHelpContentTests.swift in Sources */,
