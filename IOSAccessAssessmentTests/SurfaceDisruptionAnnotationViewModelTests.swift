@@ -78,6 +78,28 @@ struct SurfaceDisruptionAnnotationViewModelTests {
     }
 
     @Test
+    func selectedRegionExposesAreaAndTracksOverrideState() {
+        let model = SurfaceDisruptionAnnotationViewModel(regions: [
+            region(id: "a", area: 1),
+            region(id: "b", area: 2.75)
+        ])
+        model.setReviewScope(.individual)
+        model.selectRegion(id: "b")
+
+        #expect(model.currentRegion?.areaSquareMeters == 2.75)
+        #expect(model.currentIndividualDecision == nil)
+        #expect(model.effectiveDecision(for: model.regions[1]) == .keep)
+
+        model.setIndividualDecision(.discard)
+        #expect(model.currentIndividualDecision == .discard)
+        #expect(model.effectiveDecision(for: model.regions[1]) == .discard)
+
+        model.clearIndividualDecision()
+        #expect(model.currentIndividualDecision == nil)
+        #expect(model.effectiveDecision(for: model.regions[1]) == .keep)
+    }
+
+    @Test
     func reviewModeAndScopePreserveSelectionAndDecisions() {
         let model = SurfaceDisruptionAnnotationViewModel(regions: [
             region(id: "a", area: 1),
