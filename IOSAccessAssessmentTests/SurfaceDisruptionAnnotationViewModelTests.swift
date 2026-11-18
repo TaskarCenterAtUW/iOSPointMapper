@@ -68,6 +68,16 @@ struct SurfaceDisruptionAnnotationViewModelTests {
     }
 
     @Test
+    func matchingIndividualDecisionRemainsAnExplicitOverride() {
+        let model = SurfaceDisruptionAnnotationViewModel(regions: [region(id: "a", area: 1)])
+
+        model.setIndividualDecision(.keep)
+
+        #expect(model.currentIndividualDecision == .keep)
+        #expect(model.decisionSummary.exceptionCount == 0)
+    }
+
+    @Test
     func reviewModeAndScopePreserveSelectionAndDecisions() {
         let model = SurfaceDisruptionAnnotationViewModel(regions: [
             region(id: "a", area: 1),
