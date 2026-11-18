@@ -110,17 +110,6 @@ class AnnotationFeatureClassSelectionViewModel: ObservableObject {
     }
 }
 
-enum AnnotationReviewScope: Hashable {
-    case all
-    case individual
-}
-
-struct AnnotationDecisionSummary: Equatable {
-    let keptCount: Int
-    let discardedCount: Int
-    let exceptionCount: Int
-}
-
 func featuresKeptForUpload(
     _ features: [MappedEditableAccessibilityFeature],
     for featureClass: AccessibilityFeatureClass
