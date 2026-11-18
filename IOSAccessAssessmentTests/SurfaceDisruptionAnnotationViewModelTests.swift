@@ -181,6 +181,25 @@ struct SurfaceDisruptionAnnotationViewModelTests {
     }
 
     @Test
+    func areaDisplayConvertsCanonicalSquareMetersToPreferredUnit() {
+        let squareFeetDisplay = makeSurfaceDisruptionAreaDisplay(
+            areaSquareMeters: 1,
+            areaUnitChoice: .squareFeet
+        )
+        let squareInchesDisplay = makeSurfaceDisruptionAreaDisplay(
+            areaSquareMeters: 1,
+            areaUnitChoice: .squareInches
+        )
+
+        #expect(abs(squareFeetDisplay.value - 10.763_910_416_7) < 0.000_001)
+        #expect(squareFeetDisplay.symbol == UnitArea.squareFeet.symbol)
+        #expect(squareFeetDisplay.unitName == AreaUnitChoice.squareFeet.displayName)
+        #expect(abs(squareInchesDisplay.value - 1_550.003_100_006_2) < 0.000_001)
+        #expect(squareInchesDisplay.symbol == UnitArea.squareInches.symbol)
+        #expect(squareInchesDisplay.unitName == AreaUnitChoice.squareInches.displayName)
+    }
+
+    @Test
     func surfaceReviewEligibilityRequiresSidewalkSelectedAttributeAndAnalysis() {
         let sidewalk = featureClass(kind: .sidewalk)
         let curbRamp = featureClass(kind: .curbRamp)

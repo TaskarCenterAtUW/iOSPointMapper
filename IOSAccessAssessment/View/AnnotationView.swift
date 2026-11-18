@@ -546,7 +546,10 @@ struct AnnotationView: View {
 
             if surfaceDisruptionViewModel.reviewMode == .disruptions,
                isSurfaceDisruptionReviewEligible(for: currentClass) {
-                SurfaceDisruptionAnnotationView(model: surfaceDisruptionViewModel)
+                SurfaceDisruptionAnnotationView(
+                    model: surfaceDisruptionViewModel,
+                    measurementUnitPreferences: userStateViewModel.measurementUnitPreferences
+                )
             } else {
                 if !currentClass.kind.isUniquePerCapture {
                     reviewScopePicker(currentClass: currentClass)
