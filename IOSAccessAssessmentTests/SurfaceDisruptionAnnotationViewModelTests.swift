@@ -200,6 +200,29 @@ struct SurfaceDisruptionAnnotationViewModelTests {
     }
 
     @Test
+    func totalSelectedAreaDisplayTracksEffectiveDecisions() {
+        let model = SurfaceDisruptionAnnotationViewModel(regions: [
+            region(id: "kept", area: 1),
+            region(id: "discarded", area: 2)
+        ])
+        model.selectRegion(id: "discarded")
+        model.setIndividualDecision(.discard)
+
+        let initialDisplay = makeSurfaceDisruptionTotalAreaDisplay(
+            acceptedAreaSquareMeters: model.acceptedAreaSquareMeters,
+            areaUnitChoice: .squareFeet
+        )
+        #expect(abs(initialDisplay.value - 10.763_910_416_7) < 0.000_001)
+
+        model.setIndividualDecision(.keep)
+        let updatedDisplay = makeSurfaceDisruptionTotalAreaDisplay(
+            acceptedAreaSquareMeters: model.acceptedAreaSquareMeters,
+            areaUnitChoice: .squareFeet
+        )
+        #expect(abs(updatedDisplay.value - 32.291_731_250_1) < 0.000_001)
+    }
+
+    @Test
     func surfaceReviewEligibilityRequiresSidewalkSelectedAttributeAndAnalysis() {
         let sidewalk = featureClass(kind: .sidewalk)
         let curbRamp = featureClass(kind: .curbRamp)
