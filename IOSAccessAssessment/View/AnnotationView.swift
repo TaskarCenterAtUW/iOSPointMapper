@@ -1146,6 +1146,12 @@ struct AnnotationView: View {
         guard !featuresToUpload.isEmpty else {
             return nil
         }
+        try applyAcceptedSurfaceDisruptionArea(
+            surfaceDisruptionViewModel.acceptedAreaSquareMeters,
+            to: featuresToUpload,
+            isAttributeSelected: selectedAttributesByClass[accessibilityFeatureClass, default: []]
+                .contains(.surfaceDisruptionArea)
+        )
         let apiChangesetUploadInputs = APIChangesetUploadInputs(
             workspaceId: workspaceId,
             changesetId: changesetId,

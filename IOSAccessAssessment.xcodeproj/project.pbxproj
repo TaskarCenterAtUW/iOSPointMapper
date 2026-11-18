@@ -40,6 +40,7 @@
 		A32BF73730AD4417006CB724 /* SurfaceDisruptionRegionClustererTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A32BF73630AD4417006CB724 /* SurfaceDisruptionRegionClustererTests.swift */; };
 		A32BF73D30AD4F5E006CB724 /* SurfaceDisruptionAnnotationViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A32BF73C30AD4F5E006CB724 /* SurfaceDisruptionAnnotationViewModelTests.swift */; };
 		A32BF74530AD6F62006CB724 /* SurfaceDisruptionOverlayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A32BF74430AD6F62006CB724 /* SurfaceDisruptionOverlayTests.swift */; };
+		A32BF74930AD7AEB006CB724 /* SurfaceDisruptionAreaApplicationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A32BF74830AD7AEB006CB724 /* SurfaceDisruptionAreaApplicationTests.swift */; };
 		A32D66532F7C3F2F00DC4173 /* OSWMultiPolygon.swift in Sources */ = {isa = PBXBuildFile; fileRef = A32D66522F7C3F2F00DC4173 /* OSWMultiPolygon.swift */; };
 		A33EB5AB2F76080E008ABFB7 /* APIEndpoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = A33EB5AA2F76080B008ABFB7 /* APIEndpoint.swift */; };
 		A3420F1C2E8D82E700CD617E /* APIEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3420F1B2E8D82E400CD617E /* APIEnvironment.swift */; };
@@ -212,6 +213,7 @@
 		A32BF73630AD4417006CB724 /* SurfaceDisruptionRegionClustererTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SurfaceDisruptionRegionClustererTests.swift; sourceTree = "<group>"; };
 		A32BF73C30AD4F5E006CB724 /* SurfaceDisruptionAnnotationViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SurfaceDisruptionAnnotationViewModelTests.swift; sourceTree = "<group>"; };
 		A32BF74430AD6F62006CB724 /* SurfaceDisruptionOverlayTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SurfaceDisruptionOverlayTests.swift; sourceTree = "<group>"; };
+		A32BF74830AD7AEB006CB724 /* SurfaceDisruptionAreaApplicationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SurfaceDisruptionAreaApplicationTests.swift; sourceTree = "<group>"; };
 		A32D66522F7C3F2F00DC4173 /* OSWMultiPolygon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OSWMultiPolygon.swift; sourceTree = "<group>"; };
 		A33EB5AA2F76080B008ABFB7 /* APIEndpoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIEndpoint.swift; sourceTree = "<group>"; };
 		A3420F1B2E8D82E400CD617E /* APIEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIEnvironment.swift; sourceTree = "<group>"; };
@@ -375,6 +377,7 @@
 				A32BF73630AD4417006CB724 /* SurfaceDisruptionRegionClustererTests.swift */,
 				A32BF73C30AD4F5E006CB724 /* SurfaceDisruptionAnnotationViewModelTests.swift */,
 				A32BF74430AD6F62006CB724 /* SurfaceDisruptionOverlayTests.swift */,
+				A32BF74830AD7AEB006CB724 /* SurfaceDisruptionAreaApplicationTests.swift */,
 			);
 			path = IOSAccessAssessmentTests;
 			sourceTree = "<group>";
@@ -1100,6 +1103,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A32BF74930AD7AEB006CB724 /* SurfaceDisruptionAreaApplicationTests.swift in Sources */,
 				A32BF73730AD4417006CB724 /* SurfaceDisruptionRegionClustererTests.swift in Sources */,
 				A32BF73130AD3F24006CB724 /* ConnectedComponentsTests.swift in Sources */,
 				A37030E330A2F2C500F2A569 /* UserStateViewModelMeasurementUnitTests.swift in Sources */,
