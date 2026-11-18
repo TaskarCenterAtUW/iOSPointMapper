@@ -255,7 +255,8 @@ final class IOSAccessAssessmentTests: XCTestCase {
 
         try viewModel.setInstances([firstFeature, secondFeature], currentClass: featureClass)
 
-        XCTAssertEqual(viewModel.reviewScope, .all)
+        let reviewScope: AnnotationReviewScope = viewModel.reviewScope
+        XCTAssertEqual(reviewScope, .all)
         XCTAssertNil(viewModel.currentFeature)
 
         try viewModel.setReviewScope(.individual, currentClass: featureClass)
@@ -311,7 +312,7 @@ final class IOSAccessAssessmentTests: XCTestCase {
         XCTAssertNil(viewModel.currentFeature)
         XCTAssertEqual(
             viewModel.decisionSummary,
-            AnnotationViewBaseDecisionSummary(keptCount: 0, discardedCount: 0, exceptionCount: 0)
+            AnnotationDecisionSummary(keptCount: 0, discardedCount: 0, exceptionCount: 0)
         )
     }
 
@@ -335,7 +336,7 @@ final class IOSAccessAssessmentTests: XCTestCase {
         XCTAssertEqual(viewModel.groupDecision, .discard)
         XCTAssertEqual(
             viewModel.decisionSummary,
-            AnnotationViewBaseDecisionSummary(keptCount: 1, discardedCount: 2, exceptionCount: 1)
+            AnnotationDecisionSummary(keptCount: 1, discardedCount: 2, exceptionCount: 1)
         )
     }
 
