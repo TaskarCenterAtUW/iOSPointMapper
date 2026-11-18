@@ -47,6 +47,28 @@ struct SurfaceDisruptionOverlayTests {
     }
 
     @Test
+    func selectionCanBeHiddenWithoutChangingRegionDecisions() {
+        let regions = [
+            region(id: "keep", indices: [0, 1]),
+            region(id: "discard", indices: [4, 5])
+        ]
+
+        let selection = makeSurfaceDisruptionOverlaySelection(
+            regions: regions,
+            reviewScope: .individual,
+            selectedRegionID: "discard",
+            isSelectionVisible: false,
+            decisionForRegion: { region in
+                region.id == "discard" ? .discard : .keep
+            }
+        )
+
+        #expect(selection.selectedMemberIndices.isEmpty)
+        #expect(selection.keptMemberIndices == Set([0, 1]))
+        #expect(selection.discardedMemberIndices == Set([4, 5]))
+    }
+
+    @Test
     func discardedRegionMembersRemainAddressableForDecisionStyling() {
         let regions = [
             region(id: "keep", indices: [0, 1]),
