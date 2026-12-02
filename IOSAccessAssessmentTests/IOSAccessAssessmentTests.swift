@@ -16,6 +16,50 @@ import UIKit
 import PointNMapShaderTypes
 
 final class IOSAccessAssessmentTests: XCTestCase {
+    func testDecisionControlStateUsesInheritedGroupDecision() {
+        let state = AnnotationDecisionControlState(
+            groupDecision: .keep,
+            individualDecision: nil
+        )
+
+        XCTAssertEqual(state.selectedDecision, .keep)
+        XCTAssertEqual(state.source, .group)
+        XCTAssertFalse(state.showsUseGroupDecision)
+    }
+
+    func testDecisionControlStateUsesDifferingIndividualChoice() {
+        let state = AnnotationDecisionControlState(
+            groupDecision: .keep,
+            individualDecision: .discard
+        )
+
+        XCTAssertEqual(state.selectedDecision, .discard)
+        XCTAssertEqual(state.source, .individual)
+        XCTAssertTrue(state.showsUseGroupDecision)
+    }
+
+    func testDecisionControlStateTreatsMatchingIndividualChoiceAsOverride() {
+        let state = AnnotationDecisionControlState(
+            groupDecision: .keep,
+            individualDecision: .keep
+        )
+
+        XCTAssertEqual(state.selectedDecision, .keep)
+        XCTAssertEqual(state.source, .individual)
+        XCTAssertTrue(state.showsUseGroupDecision)
+    }
+
+    func testDecisionControlStateUsesDiscardGroupDecision() {
+        let state = AnnotationDecisionControlState(
+            groupDecision: .discard,
+            individualDecision: nil
+        )
+
+        XCTAssertEqual(state.selectedDecision, .discard)
+        XCTAssertEqual(state.source, .group)
+        XCTAssertFalse(state.showsUseGroupDecision)
+    }
+
     func testSelectionSpotlightDimsOutsideAndClearsSelectedInterior() throws {
         let feature = DetectedAccessibilityFeature(
             accessibilityFeatureClass: try featureClass(isUniquePerCapture: true),

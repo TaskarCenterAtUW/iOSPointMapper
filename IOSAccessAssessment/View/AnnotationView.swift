@@ -515,10 +515,24 @@ struct AnnotationView: View {
 
                 if !currentClass.kind.isUniquePerCapture
                     && featureSelectionViewModel.reviewScope == .individual {
-                    effectiveDecisionView()
-                    Text("Override for this \(currentClass.name.capitalized)")
-                        .font(.subheadline.weight(.semibold))
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                    // effectiveDecisionView()
+                    HStack {
+                        Text("This \(currentClass.name.lowercased())")
+                            .font(.subheadline.weight(.semibold))
+
+                        Spacer(minLength: 0)
+
+                        if featureSelectionViewModel.currentFeature?.individualAnnotationDecision != nil {
+                            Button("Use group choice") {
+                                featureSelectionViewModel.clearIndividualDecision()
+                            }
+                            .font(.subheadline)
+                            .buttonStyle(.plain)
+                            .foregroundStyle(.tint)
+                            .accessibilityHint("Removes the individual choice and applies the group decision")
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
 
                 annotationOptionsView(currentClass: currentClass)
@@ -558,10 +572,14 @@ struct AnnotationView: View {
             || featureSelectionViewModel.reviewScope == .individual {
             let selectedDecision = currentClass.kind.isUniquePerCapture
                 ? featureSelectionViewModel.currentFeature?.effectiveAnnotationDecision
-                : featureSelectionViewModel.currentFeature?.individualAnnotationDecision
+                : featureSelectionViewModel.currentFeature?.effectiveAnnotationDecision
+            let isIndividualChoice = currentClass.kind.isUniquePerCapture
+                ? nil
+                : featureSelectionViewModel.currentFeature?.individualAnnotationDecision != nil
             AnnotationPresentationComponents.decisionControls(
                 selectedDecision: selectedDecision,
                 isGroupAction: false,
+                isIndividualChoice: isIndividualChoice,
                 onKeep: { featureSelectionViewModel.setIndividualDecision(.keep) },
                 onDiscard: { featureSelectionViewModel.setIndividualDecision(.discard) }
             )
@@ -591,6 +609,7 @@ struct AnnotationView: View {
         AnnotationPresentationComponents.decisionSummaryView(
             summary: featureSelectionViewModel.decisionSummary,
             showsExceptions: !currentClass.kind.isUniquePerCapture
+                && featureSelectionViewModel.reviewScope == .all
         )
     }
 
