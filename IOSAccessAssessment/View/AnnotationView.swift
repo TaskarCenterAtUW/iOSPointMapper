@@ -297,7 +297,6 @@ struct AnnotationView: View {
     @StateObject var featureClassSelectionViewModel = AnnotationFeatureClassSelectionViewModel()
     @StateObject var featureSelectionViewModel = AnnotationFeatureSelectionViewModel()
     @StateObject private var surfaceDisruptionViewModel = SurfaceDisruptionAnnotationViewModel()
-    @State private var isShowingAnnotationFeatureDetailView: Bool = false
     @State private var temporaryVisualizationFeatureID: UUID?
     @State private var temporaryVisualizationResults: AnnotationImageFeatureUpdateResults?
     @State private var isSegmentationOverlayVisible = true
@@ -371,24 +370,6 @@ struct AnnotationView: View {
         }
         .onChange(of: surfaceDisruptionViewModel.decisionSummary) { _, _ in
             refreshSurfaceDisruptionOverlay()
-        }
-        .sheet(isPresented: $isShowingAnnotationFeatureDetailView) {
-            if let currentFeature = featureSelectionViewModel.currentFeature,
-               let currentFeatureIndex = featureSelectionViewModel.currentIndex
-            {
-                AnnotationFeatureDetailView(
-                    accessibilityFeature: currentFeature,
-                    title: instanceDisplayName(
-                        for: currentFeature.accessibilityFeatureClass,
-                        index: currentFeatureIndex
-                    ),
-                    measurementUnitPreferences: userStateViewModel.measurementUnitPreferences
-                )
-                    .presentationDetents([.medium, .large])
-            } else {
-                Text(AnnotationViewConstants.Texts.featureDetailNotAvailableText)
-                    .presentationDetents([.medium, .large])
-            }
         }
         .sheet(isPresented: $isShowingAnnotationHelp) {
             if let currentClass = featureClassSelectionViewModel.currentClass {
@@ -522,6 +503,14 @@ struct AnnotationView: View {
                 if currentClass.kind.isUniquePerCapture
                     || featureSelectionViewModel.reviewScope == .individual {
                     individualSelectionView(currentClass: currentClass)
+
+                    if let currentFeature = featureSelectionViewModel.currentFeature {
+                        AnnotationFeatureInlineView(
+                            accessibilityFeature: currentFeature,
+                            measurementUnitPreferences: userStateViewModel.measurementUnitPreferences
+                        )
+                        .id(currentFeature.id)
+                    }
                 }
 
                 if !currentClass.kind.isUniquePerCapture
@@ -605,13 +594,6 @@ struct AnnotationView: View {
         )
     }
 
-    private func instanceDisplayName(
-        for featureClass: AccessibilityFeatureClass,
-        index: Int
-    ) -> String {
-        "\(featureClass.name.capitalized) #\(index + 1)"
-    }
-    
     private func isCurrentIndexValid() -> Bool {
         guard let currentCaptureDataRecord = sharedAppData.currentCaptureDataRecord,
               let currentClassIndex = featureClassSelectionViewModel.currentIndex else {
