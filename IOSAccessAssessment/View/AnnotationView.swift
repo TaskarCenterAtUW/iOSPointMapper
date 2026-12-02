@@ -559,11 +559,8 @@ struct AnnotationView: View {
         AnnotationPresentationComponents.individualSelectionView(
             featureClass: currentClass,
             instanceCount: featureSelectionViewModel.instances.count,
-            currentIndex: $featureSelectionViewModel.currentIndex,
-            detailsEnabled: featureSelectionViewModel.currentFeature != nil
-        ) {
-            isShowingAnnotationFeatureDetailView = true
-        }
+            currentIndex: $featureSelectionViewModel.currentIndex
+        )
     }
 
     @ViewBuilder
