@@ -38,7 +38,7 @@ struct AnnotationFeatureInlineView: View {
     }
 
     var body: some View {
-        AnnotationFeatureInlineEditor(
+        AnnotationFeatureInlineViewBase(
             accessibilityFeature: accessibilityFeature,
             measurementUnitPreferences: measurementUnitPreferences
         ) { feature in

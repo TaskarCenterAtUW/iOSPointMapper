@@ -1,5 +1,7 @@
+import CoreLocation
 import Foundation
 import Testing
+@testable import IOSAccessAssessment
 @testable import PointNMapShared
 
 @Suite("Annotation feature inline editor")
@@ -89,6 +91,73 @@ struct AnnotationFeatureInlineEditorTests {
             currentValue: .number(2.1174),
             calculatedValue: .number(2.117257)
         ))
+    }
+
+    @Test("Existing mapped feature initializes its selected element ID")
+    func existingMappedFeatureInitializesSelectedElementID() throws {
+        let featureClass = try pointFeatureClass()
+        let point = makePoint(id: "existing-point", featureClass: featureClass)
+        let feature = makeMappedFeature(
+            featureClass: featureClass,
+            isExisting: true,
+            oswElement: point
+        )
+
+        #expect(annotationFeatureInlineSelectedElementID(for: feature) == "existing-point")
+    }
+
+    @Test("New mapped feature initializes without a selected element ID")
+    func newMappedFeatureInitializesWithoutSelectedElementID() throws {
+        let feature = makeMappedFeature(featureClass: try pointFeatureClass())
+
+        #expect(annotationFeatureInlineSelectedElementID(for: feature) == nil)
+    }
+
+    private func pointFeatureClass() throws -> AccessibilityFeatureClass {
+        try #require(
+            AccessibilityFeatureConfig.mapillaryCustom12Config.classes.first {
+                $0.kind.oswPolicy.oswElementClass.geometry == .point
+            }
+        )
+    }
+
+    private func makeMappedFeature(
+        featureClass: AccessibilityFeatureClass,
+        isExisting: Bool = false,
+        oswElement: (any OSWElement)? = nil
+    ) -> MappedEditableAccessibilityFeature {
+        MappedEditableAccessibilityFeature(
+            accessibilityFeatureClass: featureClass,
+            contourDetails: ContourDetails(
+                centroid: .zero,
+                boundingBox: .zero,
+                normalizedPoints: [],
+                area: 0,
+                perimeter: 0
+            ),
+            locationDetails: nil,
+            isExisting: isExisting,
+            oswElement: oswElement,
+            calculatedAttributeValues: [:],
+            attributeValues: [:],
+            experimentalAttributeValues: [:]
+        )
+    }
+
+    private func makePoint(
+        id: String,
+        featureClass: AccessibilityFeatureClass
+    ) -> OSWPoint {
+        OSWPoint(
+            id: id,
+            version: "1",
+            oswElementClass: featureClass.kind.oswPolicy.oswElementClass,
+            latitude: 47.6,
+            longitude: -122.3,
+            attributeValues: [:],
+            experimentalAttributeValues: [:],
+            additionalTags: [:]
+        )
     }
 }
 
