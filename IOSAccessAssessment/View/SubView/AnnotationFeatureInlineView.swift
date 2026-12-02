@@ -45,7 +45,6 @@ struct AnnotationFeatureInlineView: View {
             AnnotationFeatureInlineLocationSection(
                 accessibilityFeature: feature,
                 selectedElementId: $selectedElementId,
-                onSelect: applySelection,
                 onPresentMap: presentMap
             )
         }
@@ -130,64 +129,58 @@ private struct AnnotationFeatureInlineMapPresentation: Identifiable {
 private struct AnnotationFeatureInlineLocationSection: View {
     let accessibilityFeature: MappedEditableAccessibilityFeature
     @Binding var selectedElementId: String?
-    let onSelect: (OSWElementSelection) throws -> Void
     let onPresentMap: () -> Void
 
     private let locationFormatter = AnnotationFeatureDetailLocationFormatter()
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text(AnnotationViewConstants.Texts.featureDetailViewLocationKey)
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.secondary)
-                .accessibilityAddTraits(.isHeader)
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                rowLabel(AnnotationViewConstants.Texts.featureDetailViewLocationKey)
 
-            if let featureLocation = accessibilityFeature.getLastLocationCoordinate() {
-                AnnotationFeatureInlineCoordinateRow(
-                    latitude: formatted(featureLocation.latitude),
-                    longitude: formatted(featureLocation.longitude)
-                )
-
-                if canPresentMap {
-                    Button(action: onPresentMap) {
-                        Label(
-                            AnnotationMappedFeatureDetailViewConstants.Texts.selectOnMapTitle,
-                            systemImage: "map"
-                        )
+                if let featureLocation = accessibilityFeature.getLastLocationCoordinate() {
+                    Text(formatted(featureLocation.latitude))
+                        .fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                    }
-                    .buttonStyle(.plain)
-                    .foregroundStyle(.tint)
-                    .frame(minHeight: 44)
-                    .accessibilityHint(
-                        "Shows nearby compatible network elements and the captured feature."
-                    )
+
+                    Text(formatted(featureLocation.longitude))
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                } else {
+                    Text(AnnotationMappedFeatureDetailViewConstants.Texts.invalidTextKey)
+                        .foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+            }
+            .accessibilityElement(children: .combine)
+
+            HStack(alignment: .center, spacing: 8) {
+                rowLabel("TDEI Element")
+
+                if let selectedElementId {
+                    Text("ID: \(selectedElementId)")
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                } else {
+                    Text("Add New")
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
 
-                Text(
-                    AnnotationMappedFeatureDetailViewConstants.Texts.elementToUpdateTitle
+                Button(action: onPresentMap) {
+                    Image(systemName: "map")
+                        .font(.title2)
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(.tint)
+                .disabled(!canPresentMap)
+                .accessibilityLabel(
+                    AnnotationMappedFeatureDetailViewConstants.Texts.selectOnMapTitle
                 )
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-
-                AnnotationFeatureInlineSelectionRow(
-                    title: AnnotationMappedFeatureDetailViewConstants.Texts.addNewElementTitle,
-                    isSelected: selectedElementId == nil
-                ) {
-                    select(elementId: nil)
-                }
-
-                ForEach(accessibilityFeature.relevantOSWElements) { candidate in
-                    AnnotationFeatureInlineSelectionRow(
-                        title: "TDEI Element ID: \(candidate.id)",
-                        isSelected: selectedElementId == candidate.id
-                    ) {
-                        select(elementId: candidate.id)
-                    }
-                }
-            } else {
-                Text(AnnotationMappedFeatureDetailViewConstants.Texts.invalidTextKey)
-                    .foregroundStyle(.secondary)
+                .accessibilityHint(
+                    "Shows nearby compatible network elements and the captured feature."
+                )
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -204,63 +197,17 @@ private struct AnnotationFeatureInlineLocationSection: View {
 
     private var canPresentMap: Bool {
         accessibilityFeature.locationDetails != nil
-            && !accessibilityFeature.relevantOSWElements.isEmpty
     }
 
-    private func select(elementId: String?) {
-        let selection = elementId.map(OSWElementSelection.existingElement(id:))
-            ?? .newElement
-        try? onSelect(selection)
+    private func rowLabel(_ title: String) -> some View {
+        Text(title)
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
     }
 
     private func formatted(_ value: CLLocationDegrees) -> String {
         locationFormatter.string(from: NSNumber(value: value))
             ?? AnnotationMappedFeatureDetailViewConstants.Texts.invalidTextKey
-    }
-}
-
-private struct AnnotationFeatureInlineSelectionRow: View {
-    let title: String
-    let isSelected: Bool
-    let onSelect: () -> Void
-
-    var body: some View {
-        Button(action: onSelect) {
-            HStack {
-                Text(title)
-                    .foregroundStyle(.primary)
-                Spacer()
-                if isSelected {
-                    Image(systemName: "checkmark")
-                        .foregroundStyle(.tint)
-                }
-            }
-            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(isSelected ? [.isSelected] : [])
-    }
-}
-
-private struct AnnotationFeatureInlineCoordinateRow: View {
-    let latitude: String
-    let longitude: String
-
-    var body: some View {
-        Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 4) {
-            GridRow {
-                Text("Latitude")
-                    .foregroundStyle(.secondary)
-                Text(latitude)
-            }
-            GridRow {
-                Text("Longitude")
-                    .foregroundStyle(.secondary)
-                Text(longitude)
-            }
-        }
-        .accessibilityElement(children: .combine)
     }
 }
